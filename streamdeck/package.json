@@ -1,6 +1,6 @@
 {
   "name": "openomsi-streamdeck",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Plugin Stream Deck pour openOMSI",
   "scripts": {
     "images": "node scripts/make-images.ts",
