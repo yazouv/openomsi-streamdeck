@@ -19,7 +19,7 @@ import { game } from "./game.js";
 
 streamDeck.logger.setLevel("info");
 
-for (const a of [
+const actions = [
 	new DoorAction(),
 	new DevAction(),
 	new StopBrakeAction(),
@@ -34,9 +34,13 @@ for (const a of [
 	new PauseAction(),
 	new CustomAction(),
 	new InfoAction(),
-]) {
-	streamDeck.actions.registerAction(a);
-}
+];
+for (const a of actions) streamDeck.actions.registerAction(a);
+
+// Un seul abonnement pour toutes les actions : Node avertit au-delà de 10 par événement.
+game.on("update", () => {
+	for (const a of actions) a.redraw();
+});
 
 game.start();
 streamDeck.connect();

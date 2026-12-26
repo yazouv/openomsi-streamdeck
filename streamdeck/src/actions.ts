@@ -31,11 +31,6 @@ abstract class GameAction extends SingletonAction<Settings> {
 	#settings = new Map<string, Settings>();
 	#drawn = new Map<string, string>();
 
-	constructor() {
-		super();
-		game.on("update", () => this.redraw());
-	}
-
 	/** L'image de la touche pour ces réglages et l'état du jeu actuel. */
 	abstract look(settings: Settings): Look;
 
